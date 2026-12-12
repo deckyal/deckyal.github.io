@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.repository == 'deckyal/deckyal.github.io'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +23,7 @@ jobs:
           sudo dpkg -i /tmp/hugo.deb
           hugo version
       - name: Build website
-        run: hugo --config hugo.toml --baseURL https://deckyal.github.io/personal_website/ --environment production --minify --cleanDestinationDir
+        run: hugo --config hugo.toml --baseURL https://deckyal.github.io/ --environment production --minify --cleanDestinationDir
       - name: Exclude local CMS and verify output
         run: |
           rm -rf public/admin
@@ -30,7 +31,7 @@ jobs:
           test -f public/css/site.css
           test -f public/search/index.html
           test ! -e public/admin
-          grep -q 'https://deckyal.github.io/personal_website/' public/sitemap.xml
+          grep -q 'https://deckyal.github.io/' public/sitemap.xml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
