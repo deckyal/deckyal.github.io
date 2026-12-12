@@ -32,6 +32,8 @@ jobs:
           test -f public/search/index.html
           test ! -e public/admin
           grep -q 'https://deckyal.github.io/' public/sitemap.xml
+      - name: Generate academic legacy redirects
+        run: python3 scripts/generate_academic_redirects.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
