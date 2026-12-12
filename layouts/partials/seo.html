@@ -1,18 +1,35 @@
-{{ $title := .Site.Title }}
-{{ if not .IsHome }}
-{{ $title = printf "%s | %s" .Title .Site.Title }}
-{{ end }}
-{{ $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description }}
+{{ $title := printf "%s — Personal Website" .Site.Title }}
+{{ if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
+{{ $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description | plainify }}
+{{ if .IsHome }}{{ $desc = "Personal website of Decky Aspandi Latif. Exploring technology, personal projects, ideas, hobbies and experiences." }}{{ end }}
+{{ $blog := and .IsPage (eq .Section "blog") }}
+{{ $image := "images/nature-banner.jpeg" | absURL }}
+{{ with .Params.image }}{{ $image = strings.TrimPrefix "/" . | absURL }}{{ end }}
+{{ $noindex := or .Draft (eq .Type "search") (eq .Kind "taxonomy") (eq .Kind "term") .Params.noindex }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">{{ with .Params.image }}<meta property="og:image" content="{{ strings.TrimPrefix "/" . | absURL }}">{{ end }}
-{{ if or .Draft (eq .Type "search") }}<meta name="robots" content="noindex,follow">{{ end }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ if $blog }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+{{ if $noindex }}<meta name="robots" content="noindex,follow">{{ end }}
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .Permalink }}">{{ end }}
+{{ $person := dict "@type" "Person" "name" .Site.Title "url" "https://deckyal.github.io/academic/" }}
 {{ $schema := dict "@context" "https://schema.org" "@type" "WebPage" "name" $title "url" .Permalink "description" $desc }}
-{{ if and .IsPage (eq .Section "blog") }}
-{{ $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02") "author" (dict "@type" "Person" "name" .Site.Title)) }}
-{{ end }}<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ if .IsHome }}
+{{ $schema = merge $schema (dict "@type" "WebSite" "author" $person) }}
+{{ else if $blog }}
+{{ $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "image" $image "author" $person "mainEntityOfPage" .Permalink) }}
+{{ if not .Date.IsZero }}{{ $schema = merge $schema (dict "datePublished" (.Date.Format "2006-01-02")) }}{{ end }}
+{{ if not .Lastmod.IsZero }}{{ $schema = merge $schema (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end }}
+{{ else if eq .RelPermalink ("about/" | relURL) }}
+{{ $schema = merge $schema (dict "@type" "ProfilePage" "mainEntity" $person) }}
+{{ end }}
+{{ if not $noindex }}<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>{{ end }}

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /academic/admin/
 Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: https://deckyal.github.io/academic/sitemap.xml
