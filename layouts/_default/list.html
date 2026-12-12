@@ -1,0 +1,7 @@
+{{ define "main" }}<h1>{{ .Title }}</h1>{{ .Content }}
+{{ if eq .Section "blog" }}<p><a href="{{ "categories/" | relURL }}">Categories</a> · <a href="{{ "tags/" | relURL }}">Tags</a>
+</p>{{ end }}
+{{ range .Pages.ByDate.Reverse }}
+{{ partial "card.html" . }}
+{{ else }}<p>No entries published yet.</p>{{ end }}
+{{ end }}

@@ -1,0 +1,13 @@
+items:
+  - label: Home
+    url: /
+  - label: Blog
+    url: /blog/
+  - label: Projects
+    url: /projects/
+  - label: About
+    children:
+      - label: Me
+        url: /about/
+      - label: Academic
+        url: https://deckyal.github.io/academic/

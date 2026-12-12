@@ -1,0 +1,14 @@
+{{ define "main" }}<h1>Search</h1><label for="query">Search articles, projects and pages</label><input id="query" type="search" placeholder="Enter keywords">
+<p id="count" aria-live="polite">
+</p>
+<div id="results">
+</div><noscript>Search requires JavaScript.</noscript>
+<script id="search-data" type="application/json">{{ $items := slice }}
+{{ range .Site.RegularPages }}
+{{ if ne .Type "search" }}
+{{ $items = $items | append (dict "title" .Title "url" .RelPermalink "text" .Plain "description" (.Description | default (.Summary | plainify)) "section" .Section) }}
+{{ end }}
+{{ end }}
+{{ $items | jsonify | safeJS }}</script>
+<script defer src="{{ "js/search.js" | relURL }}">
+</script>{{ end }}

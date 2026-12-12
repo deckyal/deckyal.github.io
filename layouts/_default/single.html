@@ -1,0 +1,14 @@
+{{ define "main" }}<article class="reading">
+<h1>{{ .Title }}</h1>{{ if eq .Section "blog" }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
+{{ with .Params.status }}<p>{{ . }}</p>{{ end }}
+{{ partial "terms.html" . }}
+{{ with .Params.image }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Params.image_alt }}">{{ end }}{{ .Content }}
+{{ with .Params.project_url }}<p><a href="{{ . }}">Project website</a>
+</p>{{ end }}
+{{ if eq .Section "blog" }}<hr>
+<div class="article-nav">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">Older: {{ .Title }}</a>{{ end }}
+{{ with .NextInSection }}<a href="{{ .RelPermalink }}">Newer: {{ .Title }}</a>{{ end }}</div>{{ $related := first 3 (where (.Site.RegularPages.Related .) "Section" "blog") }}
+{{ with $related }}<h2>Related articles</h2>
+<ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+</li>{{ end }}</ul>{{ end }}
+{{ end }}</article>{{ end }}

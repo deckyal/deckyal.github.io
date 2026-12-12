@@ -1,0 +1,2 @@
+# P1.4.3 — Personal visual redesign
+Extract over P1.4.2 after backing up any local CSS or CMS configuration changes. Stop the website, run `hugo -D --config ./hugo.toml`, then `./start_website.sh`. The default banner is the supplied photograph, unchanged. Replace it in CMS > Pages > Homepage > Banner image, and set alternative text. Clearing the image restores the default. Verify permission to publish the supplied photo before deploying publicly. No content or academic files are overwritten. Hugo runtime not available for testing here.

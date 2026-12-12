@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{ partial "seo.html" . }}
+        <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+        <script defer src="{{ "js/theme.js" | relURL }}"></script>
+        <script defer src="{{ "js/navigation.js" | relURL }}"></script>
+    </head>
+    <body>
+        <header>
+            <div class="wrap">
+                <a class="brand" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+                <nav aria-label="Main navigation">
+                    {{ range .Site.Data.navigation.items }}
+                        {{ if .children }}
+                            <details class="nav-dropdown">
+                                <summary>{{ .label }} <span aria-hidden="true">⌄</span></summary>
+                                <div class="nav-submenu">
+                                    {{ range .children }}
+                                        {{ partial "navigation-link.html" . }}
+                                    {{ end }}
+                                </div>
+                            </details>
+                        {{ else }}
+                            {{ partial "navigation-link.html" . }}
+                        {{ end }}
+                    {{ end }}
+                    <label>Appearance <select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+                    <a href="{{ "search/" | relURL }}">Search</a>
+                </nav>
+            </div>
+        </header>
+        <main class="wrap" id="main">
+            {{ partial "breadcrumbs.html" . }}
+            {{ block "main" . }}{{ end }}
+        </main>
+        <footer>© {{ now.Year }} {{ .Site.Title }}</footer>
+    </body>
+</html>

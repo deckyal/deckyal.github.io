@@ -1,0 +1,6 @@
+{{ define "main" }}<h1>{{ .Title }}</h1>{{ .Content }}<p><a href="{{ "categories/" | relURL }}">Categories</a> · <a href="{{ "tags/" | relURL }}">Tags</a>{{ with .OutputFormats.Get "RSS" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}</p>
+<div class="filters"><label>Category <select id="category"><option value="">All</option>{{ range .Site.Taxonomies.categories }}<option value="{{ .Page.RelPermalink }}">{{ .Page.Title }}</option>{{ end }}</select></label><label>Tag <select id="tag"><option value="">All</option>{{ range .Site.Taxonomies.tags }}<option value="{{ .Page.RelPermalink }}">{{ .Page.Title }}</option>{{ end }}</select></label><label>Year <select id="year"><option value="">All</option>{{ range .RegularPages.GroupByDate "2006" }}<option>{{ .Key }}</option>{{ end }}</select></label>
+</div>
+<p id="filter-count" aria-live="polite">
+</p>{{ range .RegularPages.ByDate.Reverse }}<div class="filter-entry" data-year="{{ .Date.Format "2006" }}" data-category="{{ range .GetTerms "categories" }}{{ .RelPermalink }} {{ end }}" data-tag="{{ range .GetTerms "tags" }}{{ .RelPermalink }} {{ end }}">{{ partial "card.html" . }}</div>{{ else }}<p>No articles published yet.</p>{{ end }}<script defer src="{{ "js/filters.js" | relURL }}">
+</script>{{ end }}

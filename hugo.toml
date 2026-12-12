@@ -1,0 +1,6 @@
+baseURL = 'https://deckyal.github.io/'
+languageCode = 'en'
+title = 'Decky Aspandi Latif'
+enableRobotsTXT = true
+[params]
+  description = 'Personal website — technology, ideas and projects.'

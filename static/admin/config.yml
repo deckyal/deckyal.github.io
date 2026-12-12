@@ -1,0 +1,149 @@
+backend:
+  name: git-gateway
+local_backend:
+  url: http://localhost:9000/api/v1
+media_folder: static/images/uploads
+public_folder: /images/uploads
+publish_mode: simple
+collections:
+- name: blog
+  label: Blog
+  folder: content/blog
+  create: true
+  slug: '{{slug}}'
+  fields:
+  - &id001
+    label: Title
+    name: title
+    widget: string
+  - &id002
+    label: Date
+    name: date
+    widget: datetime
+    format: YYYY-MM-DD
+    time_format: false
+  - &id003
+    label: Draft
+    name: draft
+    widget: boolean
+    default: true
+  - &id004
+    label: Description
+    name: description
+    widget: string
+    required: false
+  - &id005
+    label: Image
+    name: image
+    widget: image
+    required: false
+  - &id006
+    label: Image Alt
+    name: image_alt
+    widget: string
+    required: false
+  - label: Categories
+    name: categories
+    widget: list
+    required: false
+  - label: Tags
+    name: tags
+    widget: list
+    required: false
+  - &id007
+    label: Body
+    name: body
+    widget: markdown
+- name: projects
+  label: Projects
+  folder: content/projects
+  create: true
+  slug: '{{slug}}'
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - label: Status
+    name: status
+    widget: select
+    options:
+    - Ongoing
+    - Completed
+    - Planned
+    default: Ongoing
+  - label: Project Url
+    name: project_url
+    widget: string
+    required: false
+  - *id007
+- name: pages
+  label: Pages
+  files:
+  - name: home
+    label: Homepage
+    file: content/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Banner image
+      name: banner_image
+      widget: image
+      required: false
+    - label: Banner alternative text
+      name: banner_alt
+      widget: string
+      required: false
+    - *id007
+  - name: about
+    label: About
+    file: content/about.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - *id007
+  - name: blog_index
+    label: Blog introduction
+    file: content/blog/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - *id007
+  - name: projects_index
+    label: Projects introduction
+    file: content/projects/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - *id007
+- name: settings
+  label: Navigation
+  files:
+  - name: navigation
+    label: Menu
+    file: data/navigation.yaml
+    fields:
+    - label: Items
+      name: items
+      widget: list
+      fields:
+      - label: Label
+        name: label
+        widget: string
+      - label: Url (for standalone links)
+        name: url
+        widget: string
+        required: false
+      - label: Submenu items
+        name: children
+        widget: list
+        required: false
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: URL, name: url, widget: string}

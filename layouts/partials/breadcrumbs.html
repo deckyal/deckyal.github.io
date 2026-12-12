@@ -1,0 +1,23 @@
+{{ if not .IsHome }}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    {{ template "breadcrumb-parents" . }}
+    <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+
+{{ define "breadcrumb-parents" }}
+    {{ with .Parent }}
+        {{ template "breadcrumb-parents" . }}
+
+        <a href="{{ .RelPermalink }}">
+            {{ if .IsHome }}
+                Home
+            {{ else }}
+                {{ .Title }}
+            {{ end }}
+        </a>
+
+        <span class="breadcrumb-separator"
+              aria-hidden="true"> › </span>
+    {{ end }}
+{{ end }}

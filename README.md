@@ -1,0 +1,5 @@
+# Personal website P1.3
+Cumulative standalone source, based on P1.0. Extract alongside academic site. If you edited P1.0, copy your content and customisations after backing up.
+
+## Local CMS (Ubuntu)
+Requires Hugo, Node.js (24 recommended), npm/npx, Python 3, nginx and apache2-utils. Internet needed for Decap CDN and initial npx download. Run `bash install_local_cms.sh`, set a separate admin password, then `./start_website.sh`. Visit http://localhost:9000/ or http://localhost:9000/admin/. Stop with Ctrl+C or `./stop_website.sh` in another terminal. Ports 9000, 1314, 8082; no academic state shared. Local password protects gateway only; loopback backend ports can bypass it. Never expose them publicly. Drafts visible locally; normal Hugo build excludes drafts. CMS edits files directly. Example article/project are drafts. No online CMS or deployment yet; do not deploy local CMS configuration publicly. Sync/publish scripts require a configured Git repository and remote; do not point at academic repo. Academic link intentionally targets future /academic/.

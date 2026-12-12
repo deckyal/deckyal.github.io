@@ -1,0 +1,31 @@
+# Hugo generated files
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Local runtime files
+/node_modules/
+/.runtime/
+/.cache/
+/logs/
+*.log
+*.pid
+
+# Credentials and secrets
+.htpasswd
+htpasswd
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary and backup files
+*.bak
+*.swp
+*~
+__pycache__/
+.DS_Store
+
+# Additional local files
+*.zip
+*.secret

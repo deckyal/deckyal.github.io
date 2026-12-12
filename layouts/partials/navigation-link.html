@@ -1,0 +1,1 @@
+<a href="{{ if or (hasPrefix .url "https://") (hasPrefix .url "http://") }}{{ .url }}{{ else }}{{ strings.TrimPrefix "/" .url | relURL }}{{ end }}">{{ .label }}</a>

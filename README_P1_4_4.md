@@ -1,0 +1,2 @@
+# P1.4.4 — Dropdown navigation
+Extract over P1.4.3. Back up navigation.yaml, config.yml and site.css if customised. About is a disclosure with Me and Academic links. CMS Navigation > Menu supports optional submenu items; use URL for standalone links and children for dropdowns. Academic points to the future /academic/ URL, not yet deployed. Build with hugo -D --config ./hugo.toml, then restart. No content or academic source changes.

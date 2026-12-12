@@ -1,0 +1,31 @@
+{{ define "main" }}
+    {{ $banner := .Params.banner_image | default "images/nature-banner.jpeg" }}
+    <figure class="home-banner">
+        <img src="{{ strings.TrimPrefix "/" $banner | relURL }}" alt="{{ .Params.banner_alt | default "Mountain landscape reflected in a lake" }}" fetchpriority="high">
+    </figure>
+    <section class="intro">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+    </section>
+    <section class="home-section">
+        <div class="section-heading"><h2>Latest articles</h2><a href="{{ "blog/" | relURL }}">All articles →</a></div>
+        <div class="home-grid">
+            {{ range first 5 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+                {{ partial "card.html" . }}
+            {{ else }}<p>No articles published yet.</p>{{ end }}
+        </div>
+    </section>
+    <section class="home-section">
+        <div class="section-heading"><h2>Personal projects</h2><a href="{{ "projects/" | relURL }}">All projects →</a></div>
+        <div class="home-grid">
+            {{ range first 3 (where .Site.RegularPages "Section" "projects").ByDate.Reverse }}
+                {{ partial "card.html" . }}
+            {{ else }}<p>No projects published yet.</p>{{ end }}
+        </div>
+    </section>
+    <section class="panel academic-panel">
+        <h2>Academic activities</h2>
+        <p>Research, teaching and scientific publications.</p>
+        <a href="https://deckyal.github.io/academic/">Visit academic website →</a>
+    </section>
+{{ end }}

@@ -1,0 +1,18 @@
+{{ $title := .Site.Title }}
+{{ if not .IsHome }}
+{{ $title = printf "%s | %s" .Title .Site.Title }}
+{{ end }}
+{{ $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">{{ with .Params.image }}<meta property="og:image" content="{{ strings.TrimPrefix "/" . | absURL }}">{{ end }}
+{{ if or .Draft (eq .Type "search") }}<meta name="robots" content="noindex,follow">{{ end }}
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .Permalink }}">{{ end }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "WebPage" "name" $title "url" .Permalink "description" $desc }}
+{{ if and .IsPage (eq .Section "blog") }}
+{{ $schema = merge $schema (dict "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02") "author" (dict "@type" "Person" "name" .Site.Title)) }}
+{{ end }}<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
